@@ -32,7 +32,6 @@
         </div>
     </header>
 
-
     <div class="cart-breadcrumb">
         <a href="dashboard.html">← Back to Marketplace</a> / <strong>Your Cart</strong>
     </div>
@@ -44,75 +43,37 @@
         </div>
 
         <div class="cart-items-header">
-            <span>3 items in your cart</span>
-            <a href="#" style="color: #20603D; font-size: 0.9rem;">Clear All</a>
+            <span id="cartCount">0 items in your cart</span>
+            <a href="#" id="clearCartLink" style="color: #20603D; font-size: 0.9rem; cursor: pointer;">Clear All</a>
         </div>
 
-        <div class="cart-items">
-            <!-- Cart Item 1 -->
-            <div class="cart-item">
-                <img src="images/city-binan.jpg" alt="Puto Biñan" class="cart-item-img">
-                <div class="cart-item-info">
-                    <div class="cart-item-name"><strong>Puto Biñan — Gift Box</strong></div>
-                    <div style="font-size: 0.8rem; color: #666;">Biñan City Market</div>
-                    <div style="color: #9C4F2C; font-weight: 600; margin-top: 0.3rem;">₱420.00</div>
-                    <div class="cart-item-qty">
-                        <button class="qty-btn">−</button>
-                        <span>1</span>
-                        <button class="qty-btn">+</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cart Item 2 -->
-            <div class="cart-item">
-                <img src="images/bukopie.jpeg" alt="Buko Pie" class="cart-item-img">
-                <div class="cart-item-info">
-                    <div class="cart-item-name"><strong>Creamy Buko Pie</strong></div>
-                    <div style="font-size: 0.8rem; color: #666;">Calamba City Market</div>
-                    <div style="color: #9C4F2C; font-weight: 600; margin-top: 0.3rem;">₱280.00</div>
-                    <div class="cart-item-qty">
-                        <button class="qty-btn">−</button>
-                        <span>1</span>
-                        <button class="qty-btn">+</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cart Item 3 -->
-            <div class="cart-item">
-                <img src="images/kesongputi.jpg" alt="Kesong Puti" class="cart-item-img">
-                <div class="cart-item-info">
-                    <div class="cart-item-name"><strong>Fresh Kesong Puti</strong></div>
-                    <div style="font-size: 0.8rem; color: #666;">San Pedro City Market</div>
-                    <div style="color: #9C4F2C; font-weight: 600; margin-top: 0.3rem;">₱120.00</div>
-                    <div class="cart-item-qty">
-                        <button class="qty-btn">−</button>
-                        <span>2</span>
-                        <button class="qty-btn">+</button>
-                    </div>
-                </div>
+        <div id="cartItemsList" class="cart-items">
+            <!-- Empty Cart Message -->
+            <div id="emptyCartMessage" style="text-align: center; padding: 2.5rem 1rem; color: #666;">
+                <p style="font-size: 1rem; margin-bottom: 1rem;">Your cart is empty. Start adding some delicious finds! 🛒</p>
+                <a href="dashboard.html" class="btn" style="display: inline-block; background: #20603D; color: white; padding: 0.6rem 1.2rem; border-radius: 4px; text-decoration: none;">Browse Markets</a>
             </div>
         </div>
 
-        <div style="background: white; padding: 1.5rem; border-radius: 6px; max-width: 400px; margin-left: auto;">
-            <div class="order-row">
+        <!-- Order Summary -->
+        <div id="orderSummaryBox" style="background: white; padding: 1.5rem; border-radius: 6px; max-width: 400px; margin-left: auto; margin-top: 1.5rem; display: none;">
+            <div class="order-row" style="display: flex; justify-content: space-between; padding: 0.4rem 0;">
                 <span>Subtotal</span>
-                <span>₱820.00</span>
+                <span id="subtotalPrice">₱0.00</span>
             </div>
-            <div class="order-row">
+            <div class="order-row" style="display: flex; justify-content: space-between; padding: 0.4rem 0;">
                 <span>Delivery Fee</span>
-                <span>₱45.00</span>
+                <span id="deliveryPrice">₱0.00</span>
             </div>
-            <div class="order-row">
+            <div class="order-row" style="display: flex; justify-content: space-between; padding: 0.4rem 0;">
                 <span>Service Fee</span>
-                <span>₱10.00</span>
+                <span id="servicePrice">₱0.00</span>
             </div>
-            <div class="order-row total">
+            <div class="order-row total" style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-top: 1px solid #ddd; margin-top: 0.5rem; font-weight: bold; font-size: 1.05rem;">
                 <span>Total</span>
-                <span>₱875.00</span>
+                <span id="totalPrice">₱0.00</span>
             </div>
-            <button class="proceed-btn" style="width: 100%; margin-top: 1rem;" onclick="window.location.href='checkout.html'">
+            <button class="proceed-btn" style="width: 100%; margin-top: 1rem; background: #20603D; color: white; border: none; padding: 0.85rem; border-radius: 4px; font-size: 1rem; cursor: pointer;" onclick="window.location.href='checkout.html'">
                 Proceed to Checkout →
             </button>
         </div>
@@ -121,10 +82,115 @@
     <footer class="site-footer">
         <p>Laguna Product Marketplace &copy; 2026 | Gawang lokal. Para sa atin.</p>
         <div class="footer-links">
-            <a href="#">About</a> · <a href="#">Help</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a>
+            <a href="about.html">About</a> · <a href="help.html">Help</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a>
         </div>
     </footer>
-    <script src="script.js"></script>
+
+    <script>
+        // ===== CART FUNCTIONALITY =====
+
+        // Get cart from browser storage
+        function getCart() {
+            return JSON.parse(localStorage.getItem('lagunaCart')) || [];
+        }
+
+        // Save cart to browser storage
+        function saveCart(cart) {
+            localStorage.setItem('lagunaCart', JSON.stringify(cart));
+        }
+
+        // Clear entire cart
+        document.getElementById('clearCartLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Clear all items from your cart?')) {
+                localStorage.removeItem('lagunaCart');
+                renderCart();
+            }
+        });
+
+        // Update quantity
+        function updateQuantity(itemName, change) {
+            let cart = getCart();
+            let index = cart.findIndex(item => item.name === itemName);
+            
+            if (change === 1) {
+                // Add one more of this item
+                cart.push({ ...cart[index] });
+            } else if (change === -1) {
+                // Remove one instance
+                cart.splice(index, 1);
+            }
+            
+            saveCart(cart);
+            renderCart();
+        }
+
+        // Render everything
+        function renderCart() {
+            const cart = getCart();
+            const cartItemsList = document.getElementById('cartItemsList');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            const orderSummaryBox = document.getElementById('orderSummaryBox');
+            const cartCount = document.getElementById('cartCount');
+            
+            // Group identical items
+            const grouped = {};
+            cart.forEach(item => {
+                if (grouped[item.name]) {
+                    grouped[item.name].qty++;
+                } else {
+                    grouped[item.name] = { ...item, qty: 1 };
+                }
+            });
+            const uniqueItems = Object.values(grouped);
+
+            // Empty cart
+            if (uniqueItems.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItemsList.innerHTML = emptyCartMessage.outerHTML;
+                orderSummaryBox.style.display = 'none';
+                cartCount.textContent = '0 items in your cart';
+                return;
+            }
+
+            // Items exist — show them
+            emptyCartMessage.style.display = 'none';
+            orderSummaryBox.style.display = 'block';
+            cartCount.textContent = `${cart.length} item${cart.length !== 1 ? 's' : ''} in your cart`;
+
+            // Calculate totals
+            const subtotal = uniqueItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryFee = 45.00;
+            const serviceFee = 10.00;
+            const grandTotal = subtotal + deliveryFee + serviceFee;
+
+            // Update price display
+            document.getElementById('subtotalPrice').textContent = `₱${subtotal.toFixed(2)}`;
+            document.getElementById('deliveryPrice').textContent = `₱${deliveryFee.toFixed(2)}`;
+            document.getElementById('servicePrice').textContent = `₱${serviceFee.toFixed(2)}`;
+            document.getElementById('totalPrice').textContent = `₱${grandTotal.toFixed(2)}`;
+
+            // Generate HTML for each item
+            cartItemsList.innerHTML = uniqueItems.map(item => `
+                <div class="cart-item" style="display: flex; gap: 1rem; padding: 1rem; background: white; border-radius: 6px; margin-bottom: 0.75rem; align-items: flex-start;">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-img" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
+                    <div class="cart-item-info" style="flex: 1;">
+                        <div class="cart-item-name"><strong>${item.name}</strong></div>
+                        <div style="font-size: 0.8rem; color: #666;">Local Product</div>
+                        <div style="color: #9C4F2C; font-weight: 600; margin-top: 0.3rem;">₱${item.price.toFixed(2)}</div>
+                        <div class="cart-item-qty" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                            <button class="qty-btn" style="width: 28px; height: 28px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;" onclick="updateQuantity('${item.name}', -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" style="width: 28px; height: 28px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;" onclick="updateQuantity('${item.name}', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Run when page loads
+        renderCart();
+    </script>
 
 </body>
 </html>
