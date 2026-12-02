@@ -1235,6 +1235,8 @@ input {
 .password-wrapper {
     position: relative;
     width: 100%;
+    display: flex;
+    align-items: center;
 }
 
 .password-wrapper input {
