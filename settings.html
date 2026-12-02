@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings — Laguna Product Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="settings-page">
+    <header class="site-header">
+        <div class="logo">
+            <span class="logo-icon">🌿</span>
+            <span>LAGUNA PRODUCT MARKETPLACE</span>
+        </div>
+        <div class="nav-bar">
+            <a href="dashboard.html" style="color: white; font-size: 0.9rem; text-decoration: none; padding: 0 0.5rem;">Home</a>
+            <input type="text" class="search-bar" placeholder="Search kakanin, handmade finds & more">
+            <a href="cart.html" style="color: white; font-size: 1.2rem; text-decoration: none; padding: 0 0.5rem;">🛒</a>
+            <div class="nav-wrapper" style="position: relative;">
+                <button class="dropdown-btn" id="accountBtn">👤 Account ▾</button>
+                <div class="dropdown-menu" id="accountMenu">
+                    <a href="index.html">🔐 Log In</a>
+                    <a href="signup.html">📝 Create Account</a>
+                    <a href="#">📦 My Orders</a>
+                    <a href="settings.html">⚙️ Settings</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="settings-breadcrumb">
+        <a href="dashboard.html">← Back to Home</a> / <strong>Settings</strong>
+    </div>
+
+    <div class="settings-container">
+        <h1>Account Settings</h1>
+        <p class="settings-subtitle">Manage your account preferences and personal information</p>
+
+        <div class="settings-grid">
+            <!-- Profile Section -->
+            <div class="settings-card">
+                <h3>👤 Profile Information</h3>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Your email address">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Your contact number">
+                </div>
+                <button class="save-btn">Save Changes</button>
+            </div>
+
+            <!-- Password Section -->
+            <div class="settings-card">
+                <h3>🔒 Change Password</h3>
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" placeholder="Enter current password">
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" placeholder="Confirm new password">
+                </div>
+                <button class="save-btn">Update Password</button>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="settings-card">
+                <h3>🔔 Notifications</h3>
+                <label class="checkbox-label">
+                    <input type="checkbox" checked>
+                    Email notifications for order updates
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" checked>
+                    SMS notifications for delivery status
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox">
+                    Promotions and special offers
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" checked>
+                    Local producer news and updates
+                </label>
+                <button class="save-btn">Save Preferences</button>
+            </div>
+
+            <!-- Delivery Address Section -->
+            <div class="settings-card">
+                <h3>📍 Default Delivery Address</h3>
+                <div class="form-group">
+                    <label>Street Address</label>
+                    <input type="text" placeholder="House number, Street, Barangay">
+                </div>
+                <div class="form-group">
+                    <label>City / Municipality</label>
+                    <input type="text" placeholder="City or Municipality">
+                </div>
+                <div class="form-row-two">
+                    <div class="form-group">
+                        <label>Province</label>
+                        <input type="text" placeholder="Province">
+                    </div>
+                    <div class="form-group">
+                        <label>Zip Code</label>
+                        <input type="text" placeholder="Zip Code">
+                    </div>
+                </div>
+                <button class="save-btn">Save Address</button>
+            </div>
+
+            <!-- Account Actions -->
+            <div class="settings-card danger-section">
+                <h3>⚠️ Account Actions</h3>
+                <p class="small-note">Once you delete your account, there is no going back. Please be certain.</p>
+                <button class="danger-btn">Deactivate Account</button>
+                <button class="danger-btn">Delete Account</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>Laguna Product Marketplace &copy; 2026 | Gawang lokal. Para sa atin.</p>
+        <div class="footer-links">
+            <a href="#">About</a> · <a href="#">Help</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

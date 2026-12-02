@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabuyao City Market — Laguna Product Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="market-page">
+       <header class="site-header">
+        <div class="logo">
+            <span class="logo-icon">🌿</span>
+            <span>LAGUNA PRODUCT MARKETPLACE</span>
+        </div>
+        <div class="nav-bar">
+            <a href="dashboard.html" style="color: white; font-size: 0.9rem; text-decoration: none; padding: 0 0.5rem;">Home</a>
+            <input type="text" class="search-bar" placeholder="Search kakanin, handmade finds & more">
+            
+            <!-- CART ICON -->
+            <a href="cart.html" style="color: white; font-size: 1.2rem; text-decoration: none; padding: 0 0.5rem;">🛒</a>
+            
+            <!-- ACCOUNT DROPDOWN MENU -->
+            <div class="nav-wrapper" style="position: relative;">
+                <button class="dropdown-btn" id="accountBtn">👤 Account ▾</button>
+                <div class="dropdown-menu" id="accountMenu">
+                    <a href="index.html">🔐 Log In</a>
+                    <a href="signup.html">📝 Create Account</a>
+                    <a href="#">📦 My Orders</a>
+                    <a href="settings.html">⚙️ Settings</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="market-breadcrumb">
+        <a href="dashboard.html">← Back to Cities</a> / <strong>Cabuyao City Market</strong>
+    </div>
+
+    <section class="market-banner">
+        <h1>Cabuyao City Market</h1>
+        <p>Sweetness wrapped in tradition.<br>Handmade Espasol and other Laguna favorites delivered fresh from our local producers.</p>
+    </section>
+
+    <section class="filter-bar">
+        <span>Showing all products</span>
+        <button class="filter-btn active">All Products</button>
+        <button class="filter-btn">Kakanin</button>
+        <button class="filter-btn">Pasalubong</button>
+    </section>
+
+    <section class="products-grid">
+        <!-- Espasol -->
+        <div class="product-card">
+            <img src="images/Espasol.jpeg" alt="Espasol" class="product-img">
+            <div class="product-info">
+                <div class="product-name">Authentic Espasol</div>
+                <div class="product-category">Kakanin</div>
+                <div class="product-price">₱85.00</div>
+                <button class="btn add-cart-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>Laguna Product Marketplace &copy; 2026 | Gawang lokal. Para sa atin.</p>
+        <div class="footer-links">
+            <a href="#">About</a> · <a href="#">Help</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

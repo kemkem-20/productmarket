@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome back — Laguna Product Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-wrapper">
+        <section class="login-form-section">
+            <div class="login-branding">
+                <span class="logo-mark">🌿</span>
+                <h1>Tuloy po kayo</h1>
+                <h2>Welcome back, neighbor.</h2>
+                <p>Sign in to save your local finds, shop your favorites and feel right at home.</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <button type="button" id="togglePassword" class="eye-toggle">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn login-btn">Log in →</button>
+
+                <div class="divider"></div>
+
+                <div class="signup-prompt">
+                    <p>New to the neighborhood?</p>
+                    <a href="signup.html" class="btn signup-link">Create an account →</a>
+                </div>
+
+                <p class="agreement-text">By signing in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+            </form>
+        </section>
+
+        <section class="login-hero-side">
+            <img src="images/login-hero.jpg" alt="Local handicrafts and food" class="hero-side-img">
+            <nav class="hero-nav">
+                <a href="#">About</a>
+                <a href="#">Help</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </nav>
+        </section>
+    </div>
+
+    <footer class="auth-footer">
+        <p>Laguna Product Marketplace &copy; 2026 | Gawang lokal. Para sa atin.</p>
+        <p class="small-note">Design preview • Sample account only</p>
+    </footer>
+
+    <!-- Script goes HERE — right before </body> -->
+    <script src="script.js"></script>
+</body>
+</html>

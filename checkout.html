@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — Laguna Product Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-page">
+    <header class="site-header">
+        <div class="logo">
+            <span class="logo-icon">🌿</span>
+            <span>LAGUNA PRODUCT MARKETPLACE</span>
+        </div>
+        <div class="nav-bar">
+            <a href="dashboard.html" style="color: white; font-size: 0.9rem; text-decoration: none; padding: 0 0.5rem;">Home</a>
+            <input type="text" class="search-bar" placeholder="Search kakanin, handmade finds & more">
+            
+            <!-- CART ICON -->
+            <a href="cart.html" style="color: white; font-size: 1.2rem; text-decoration: none; padding: 0 0.5rem;">🛒</a>
+            
+            <!-- ACCOUNT DROPDOWN MENU -->
+            <div class="nav-wrapper" style="position: relative;">
+                <button class="dropdown-btn" id="accountBtn">👤 Account ▾</button>
+                <div class="dropdown-menu" id="accountMenu">
+                    <a href="index.html">🔐 Log In</a>
+                    <a href="signup.html">📝 Create Account</a>
+                    <a href="#">📦 My Orders</a>
+                    <a href="settings.html">⚙️ Settings</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-breadcrumb">
+        <a href="cart.html">← Back to Cart</a> / <strong>Checkout</strong>
+    </div>
+
+    <div class="checkout-container">
+        <h1>Complete Your Order</h1>
+
+        <div class="payment-methods">
+            <!-- Payment Options -->
+            <div class="payment-options">
+                <h3>Payment Method</h3>
+
+                <label class="payment-option selected" id="gcash-option" onclick="selectPayment('gcash')">
+                    <input type="radio" name="payment" checked style="accent-color: #20603D;">
+                    <span style="font-size: 1.2rem;">💚</span>
+                    <span><strong>GCash</strong> — Pay via e-wallet</span>
+                </label>
+
+                <label class="payment-option" id="cod-option" onclick="selectPayment('cod')">
+                    <input type="radio" name="payment" style="accent-color: #20603D;">
+                    <span style="font-size: 1.2rem;">🏠</span>
+                    <span><strong>Cash on Delivery</strong> — Pay when it arrives</span>
+                </label>
+
+                <label class="payment-option" id="bank-option" onclick="selectPayment('bank')">
+                    <input type="radio" name="payment" style="accent-color: #20603D;">
+                    <span style="font-size: 1.2rem;">🏦</span>
+                    <span><strong>Bank Transfer</strong> — BDO / BPI / Metrobank</span>
+                </label>
+
+                <label class="payment-option" id="card-option" onclick="selectPayment('card')">
+                    <input type="radio" name="payment" style="accent-color: #20603D;">
+                    <span style="font-size: 1.2rem;">💳</span>
+                    <span><strong>Credit / Debit Card</strong> — Visa, Mastercard</span>
+                </label>
+
+                <div style="margin-top: 2rem;">
+                    <h3>Delivery Address</h3>
+                    <input type="text" placeholder="Full Name" style="width: 100%; margin-bottom: 0.7rem;">
+                    <input type="text" placeholder="Complete Address" style="width: 100%; margin-bottom: 0.7rem;">
+                    <input type="text" placeholder="City, Province, Zip Code" style="width: 100%; margin-bottom: 0.7rem;">
+                    <input type="text" placeholder="Phone Number" style="width: 100%;">
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="order-items">
+                    <div class="order-row">
+                        <span>Puto Biñan — Gift Box</span>
+                        <span>₱420.00</span>
+                    </div>
+                    <div class="order-row">
+                        <span>Creamy Buko Pie</span>
+                        <span>₱280.00</span>
+                    </div>
+                    <div class="order-row">
+                        <span>Fresh Kesong Puti ×2</span>
+                        <span>₱240.00</span>
+                    </div>
+                    <div class="order-row" style="border-top: 1px dashed #ddd; padding-top: 0.8rem; margin-top: 0.4rem;">
+                        <span>Subtotal</span>
+                        <span>₱940.00</span>
+                    </div>
+                    <div class="order-row">
+                        <span>Delivery Fee</span>
+                        <span>₱45.00</span>
+                    </div>
+                    <div class="order-row">
+                        <span>Service Fee</span>
+                        <span>₱10.00</span>
+                    </div>
+                    <div class="order-row total">
+                        <span><strong>Total</strong></span>
+                        <span><strong>₱995.00</strong></span>
+                    </div>
+                </div>
+
+                <button class="proceed-btn" style="width: 100%; margin-top: 1.5rem;" onclick="placeOrder()">
+                    Place Order →
+                </button>
+
+                <p style="font-size: 0.75rem; color: #888; text-align: center; margin-top: 1rem;">
+                    By clicking "Place Order", you agree to our Terms of Service.<br>
+                    Payment is processed securely.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000;">
+        <div class="success-box" style="background: white; border-radius: 8px; max-width: 450px; margin: 2rem auto;">
+            <div class="success-icon">✅</div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for supporting local!<br>You'll receive a confirmation shortly.</p>
+            <div class="success-buttons">
+                <button class="btn-secondary" onclick="closeModal(); window.location.href='dashboard.html'">Continue Shopping</button>
+                <button class="btn-primary" onclick="closeModal(); window.location.href='dashboard.html'">View Orders</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>Laguna Product Marketplace &copy; 2026 | Gawang lokal. Para sa atin.</p>
+        <div class="footer-links">
+            <a href="#">About</a> · <a href="#">Help</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Payment method selection
+        function selectPayment(selected) {
+            const options = ['gcash', 'cod', 'bank', 'card'];
+            options.forEach(method => {
+                const el = document.getElementById(method + '-option');
+                if (el) {
+                    el.classList.toggle('selected', method === selected);
+                    const radio = el.querySelector('input[type="radio"]');
+                    if (radio) radio.checked = (method === selected);
+                }
+            });
+        }
+
+        // Place order & show success
+        function placeOrder() {
+            const modal = document.getElementById('successModal');
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

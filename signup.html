@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join us — Laguna Product Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-wrapper">
+        <section class="login-form-section">
+            <div class="login-branding">
+                <span class="logo-mark">🌿</span>
+                <h1>Maligayang pagdating!</h1>
+                <h2>Join our neighborhood market.</h2>
+                <p>Create an account to discover local treasures, support small producers, and enjoy fresh finds from Laguna.</p>
+            </div>
+
+            <form id="signupForm" class="login-form">
+                <div class="form-row-two">
+                    <div class="form-group">
+                        <label for="firstname">First name</label>
+                        <input type="text" id="firstname" placeholder="e.g. Maria" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastname">Last name</label>
+                        <input type="text" id="lastname" placeholder="e.g. Santos" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City in Laguna</label>
+                    <select id="city" required>
+                        <option value="">Select your city</option>
+                        <option value="binan">Biñan City</option>
+                        <option value="cabuyao">Cabuyao City</option>
+                        <option value="calamba">Calamba City</option>
+                        <option value="sanpablo">San Pablo City</option>
+                        <option value="santarosa">Santa Rosa City</option>
+                        <option value="sanpedro">San Pedro City</option>
+                        <option value="other">Other / Outside Laguna</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" placeholder="Create a strong password" required>
+                        <button type="button" id="toggleSignupPass" class="eye-toggle">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input type="password" id="confirmPassword" placeholder="Enter your password again" required>
+                </div>
+
+                <label class="checkbox-label full-width">
+                    <input type="checkbox" required> I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+                </label>
+
+                <button type="submit" class="btn login-btn">Create account →</button>
+
+                <div class="divider"></div>
+
+                <div class="signup-prompt">
+                    <p>Already part of the neighborhood?</p>
+                    <a href="index.html" class="btn signup-link">Go to Log in →</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="login-hero-side">
+            <img src="images/login-hero.jpg" alt="Local handicrafts and food" class="hero-side-img">
+            <nav class="hero-nav">
+                <a href="#">About</a>
+                <a href="#">Help</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </nav>
+        </section>
+    </div>
+
+    <footer class="auth-footer">
+        <p>Laguna Product Marketplace &copy; 2026 | Gawang lokal. Para sa atin.</p>
+        <p class="small-note">Design preview • Sample account only</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
