@@ -46,3 +46,20 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
 });
+// ===== SHOW / HIDE PASSWORD TOGGLE =====
+document.addEventListener('DOMContentLoaded', function() {
+    const showPassBtn = document.getElementById('showPassBtn');
+    const passwordInput = document.getElementById('password');
+
+    if (showPassBtn && passwordInput) {
+        showPassBtn.addEventListener('click', function() {
+            // Toggle password visibility
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Update button text
+            this.textContent = type === 'password' ? '👁️ Show' : '🙈 Hide';
+        });
+    }
+});
+
